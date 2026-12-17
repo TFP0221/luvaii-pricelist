@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lu Vaii 價格表 (成本) · 2026.12 V3 離線版</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 16px 12px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .app-shell {
+        padding: 24px 24px 40px;
+      }
+    }
+
+    /* Header Banner */
+    .hero-header {
+      border-radius: 16px;
+      background: linear-gradient(90deg, #0f172a 0%, #1e293b 52%, #1e1b4b 100%);
+      color: #ffffff;
+      padding: 16px 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    @media (min-width: 640px) {
+      .hero-title {
+        font-size: 24px;
+      }
+    }
+
+    .version-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      background-color: rgba(99, 102, 241, 0.28);
+      color: #e0e7ff;
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .offline-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      background-color: rgba(14, 165, 233, 0.22);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .hero-subtitle {
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .hero-code {
+      padding: 1px 6px;
+      border-radius: 4px;
+      background-color: rgba(51, 65, 85, 0.85);
+      color: #fde68a;
+      border: 1px solid #475569;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+    }
+
+    .result-badge {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background-color: rgba(16, 185, 129, 0.2);
+      color: #d1fae5;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Controls Card */
+    .controls-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .search-form {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 0%;
+      min-width: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6366f1;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 64px 10px 36px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #0f172a;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .search-input:focus {
+      background-color: #ffffff;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      font-family: inherit;
+      color: #334155;
+      background-color: #e2e8f0;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .clear-btn:hover {
+      background-color: #cbd5e1;
+    }
+
+    .clear-btn[hidden] {
+      display: none;
+    }
+
+    .sort-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .sort-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .sort-select {
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #1e293b;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .sort-select:focus {
+      background-color: #ffffff;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    /* Category Filter Section */
+    .cat-section {
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cat-heading {
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .reset-cat-btn {
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      color: #4f46e5;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .reset-cat-btn:hover {
+      color: #3730a3;
+      text-decoration: underline;
+    }
+
+    .reset-cat-btn[hidden] {
+      display: none;
+    }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .category-tabs {
+        gap: 8px;
+      }
+    }
+
+    .cat-chip {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      font-family: inherit;
+      border: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .cat-chip:hover {
+      background-color: #eef2ff;
+      color: #4338ca;
+      border-color: #a5b4fc;
+    }
+
+    .cat-chip.is-active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+      box-shadow: 0 1px 2px rgba(79, 70, 229, 0.25);
+    }
+
+    .cat-chip.is-zero {
+      background-color: #f8fafc;
+      color: #94a3b8;
+      border-color: #e2e8f0;
+      opacity: 0.65;
+    }
+
+    .cat-chip.is-zero:hover {
+      opacity: 1;
+    }
+
+    .cat-count {
+      opacity: 0.8;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Table Card */
+    .table-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+
+    .table-container {
+      container-type: inline-size;
+      overflow-x: auto;
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 14px;
+    }
+
+    .price-table thead th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 10;
+      background-color: #1e293b;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 12px;
+      border-bottom: 1px solid #334155;
+      white-space: nowrap;
+    }
+
+    .price-table thead th.th-name { text-align: left; padding-left: 14px; }
+    .price-table thead th.th-cap { text-align: center; }
+    .price-table thead th.th-price { text-align: right; }
+    .price-table thead th.th-d35 {
+      text-align: right;
+      background-color: #064e3b;
+      color: #a7f3d0;
+    }
+    .price-table thead th.th-act { text-align: center; }
+
+    /* Category Row */
+    .cat-row td {
+      background-color: #eef2ff;
+      padding: 8px 14px;
+      border-top: 1px solid #c7d2fe;
+      border-bottom: 1px solid #c7d2fe;
+      border-left: 4px solid #4f46e5;
+    }
+
+    .cat-row-title {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cat-zh {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    @media (min-width: 640px) {
+      .cat-zh {
+        font-size: 14px;
+      }
+    }
+
+    .cat-en {
+      font-size: 12px;
+      font-weight: 400;
+      color: #4338ca;
+    }
+
+    .cat-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: #b45309;
+      margin-top: 2px;
+    }
+
+    /* Data Rows */
+    .data-row.is-odd td {
+      background-color: #ffffff;
+    }
+
+    .data-row.is-even td {
+      background-color: #f8fafc;
+    }
+
+    .data-row:hover td {
+      background-color: #eef2ff !important;
+    }
+
+    .data-row td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    .data-row td.col-name {
+      padding-left: 14px;
+    }
+
+    .prod-title {
+      font-weight: 500;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+
+    .prod-note {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .cat-inline-tag {
+      display: inline-block;
+      margin-right: 6px;
+      padding: 1px 6px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 4px;
+      background-color: #eef2ff;
+      color: #4338ca;
+      border: 1px solid #c7d2fe;
+    }
+
+    .data-row td.col-cap {
+      text-align: center;
+      color: #475569;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .data-row td.col-retail {
+      text-align: right;
+      color: #64748b;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .data-row td.col-d40 {
+      text-align: right;
+      color: #334155;
+      font-weight: 500;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .data-row td.col-d35 {
+      text-align: right;
+      color: #047857;
+      font-weight: 700;
+      background-color: rgba(236, 253, 245, 0.65) !important;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .data-row:hover td.col-d35 {
+      background-color: #d1fae5 !important;
+    }
+
+    .data-row td.col-action {
+      text-align: center;
+    }
+
+    .copy-btn {
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      font-family: inherit;
+      color: #475569;
+      background-color: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+    }
+
+    mark.hl {
+      background-color: #fde68a;
+      color: #0f172a;
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: 48px 16px;
+      text-align: center;
+      background-color: #f8fafc;
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    .empty-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .empty-desc {
+      margin: 6px 0 14px;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .reset-all-btn {
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      color: #ffffff;
+      background-color: #4f46e5;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(79, 70, 229, 0.25);
+    }
+
+    .reset-all-btn:hover {
+      background-color: #4338ca;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 50;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: #059669;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Responsive Mobile Stacked Layout */
+    @container (width < 640px) {
+      .price-table,
+      .price-table thead,
+      .price-table tbody,
+      .price-table tr,
+      .price-table th,
+      .price-table td {
+        display: block;
+      }
+
+      .price-table thead {
+        display: none;
+      }
+
+      .price-table tr.cat-row {
+        margin-top: 12px;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .price-table tr.data-row {
+        margin: 8px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        background-color: #ffffff;
+        padding: 10px 12px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      }
+
+      .price-table tr.data-row td {
+        border: none !important;
+        padding: 4px 0 !important;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        text-align: right;
+        background-color: transparent !important;
+      }
+
+      .price-table tr.data-row td.col-name {
+        display: block;
+        text-align: left;
+        padding-bottom: 8px !important;
+        margin-bottom: 6px;
+        border-bottom: 1px solid #e2e8f0 !important;
+      }
+
+      .price-table tr.data-row td.col-cap::before {
+        content: "容量：";
+        color: #64748b;
+        font-weight: 400;
+        flex-shrink: 0;
+      }
+
+      .price-table tr.data-row td.col-retail::before {
+        content: "建議售價：";
+        color: #64748b;
+        font-weight: 400;
+        flex-shrink: 0;
+      }
+
+      .price-table tr.data-row td.col-d40::before {
+        content: "4折：";
+        color: #64748b;
+        font-weight: 400;
+        flex-shrink: 0;
+      }
+
+      .price-table tr.data-row td.col-d35::before {
+        content: "加盟35折：";
+        color: #047857;
+        font-weight: 600;
+        flex-shrink: 0;
+      }
+
+      .price-table tr.data-row td.col-action {
+        justify-content: flex-end;
+        padding-top: 6px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Colored Header Banner -->
+    <header class="hero-header">
+      <div>
+        <div class="hero-title-row">
+          <h1 class="hero-title">Lu Vaii 價格表 (成本)</h1>
+          <span class="version-badge">2026.12</span>
+          <span class="offline-badge">離線獨立版</span>
+        </div>
+        <p class="hero-subtitle">
+          輸入商品名稱、成分關鍵字（如 <code class="hero-code">外泌 30ml</code>）、容量或價格即可即時篩選
+        </p>
+      </div>
+      <div id="result-badge" class="result-badge">共 137 項商品</div>
+    </header>
+
+    <!-- Search & Category Filter Card -->
+    <section class="controls-card">
+      <form id="search-form" class="search-form" role="search">
+        <div class="search-box">
+          <label for="search-input" class="sr-only">搜尋商品關鍵字</label>
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            autocomplete="off"
+            placeholder="輸入關鍵字搜尋（支援空白分隔多關鍵字，例如：外泌 30ml、A醇、玻尿酸）..."
+          />
+          <button id="clear-btn" class="clear-btn" type="button" hidden aria-label="清除搜尋">清除</button>
+        </div>
+
+        <div class="sort-group">
+          <label for="sort-select" class="sort-label">排序方式：</label>
+          <select id="sort-select" class="sort-select">
+            <option value="default">原表順序（依系列分組）</option>
+            <option value="retail-asc">建議售價：低 → 高</option>
+            <option value="retail-desc">建議售價：高 → 低</option>
+            <option value="d35-asc">加盟35折：低 → 高</option>
+            <option value="d35-desc">加盟35折：高 → 低</option>
+          </select>
+          <button type="submit" class="sr-only">搜尋</button>
+        </div>
+      </form>
+
+      <!-- Wrapped All-Visible Category Filter Grid -->
+      <div class="cat-section">
+        <div class="cat-header">
+          <span class="cat-heading">系列分類篩選（可一次檢視全部分類）：</span>
+          <button id="reset-cat-btn" class="reset-cat-btn" type="button" hidden>顯示全部系列</button>
+        </div>
+        <div id="category-tabs" class="category-tabs" role="tablist" aria-label="商品系列篩選"></div>
+      </div>
+    </section>
+
+    <!-- Table Region -->
+    <section class="table-card">
+      <div tabindex="0" role="region" aria-label="Lu Vaii 價格表清單" class="table-container">
+        <table class="price-table">
+          <colgroup>
+            <col style="width: 44%;" />
+            <col style="width: 12%;" />
+            <col style="width: 12%;" />
+            <col style="width: 13%;" />
+            <col style="width: 14%;" />
+            <col style="width: 5%;" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col" class="th-name">產品名稱</th>
+              <th scope="col" class="th-cap">容量</th>
+              <th scope="col" class="th-price">建議售價</th>
+              <th scope="col" class="th-price">4折</th>
+              <th scope="col" class="th-d35">加盟35折</th>
+              <th scope="col" class="th-act"><span class="sr-only">操作</span></th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="empty-state" hidden>
+        <p class="empty-title">找不到符合條件的商品</p>
+        <p class="empty-desc">請嘗試更換關鍵字，或點選下方按鈕重設篩選條件</p>
+        <button id="reset-all-btn" class="reset-all-btn" type="button">重設所有篩選</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">已複製商品價格資訊</div>
+
+  <script>
+    const SECTIONS = [
+      {
+        zh: "潔顏系列", en: "Wash Series", sub: null,
+        items: [
+          ["嫩白去角質凝膠", "500ml", "$4,600", "$1,840", "$1,610"],
+          ["葡萄柚卸洗凝膠", "55ml", "$680", "$272", "$238"],
+          ["葡萄柚卸洗凝膠", "120ml", "$1,200", "$480", "$420"],
+          ["葡萄柚卸洗凝膠", "500ml", "$4,600", "$1,840", "$1,610"],
+          ["臉頸潔粧露", "200ml", "$1,800", "$720", "$630"],
+          ["臉頸潔粧露", "500ml", "$4,200", "$1,680", "$1,470"],
+        ]
+      },
+      {
+        zh: "化妝水系列", en: "Toner Series", sub: null,
+        items: [
+          ["海藻舒敏化妝水", "120ml", "$2,000", "$800", "$700"],
+          ["海藻舒敏化妝水", "500ml", "$5,500", "$2,200", "$1,925"],
+          ["調理平衡水", "120ml", "$2,000", "$800", "$700"],
+          ["調理平衡水", "500ml", "$5,500", "$2,200", "$1,925"],
+          ["粉刺軟化水", "500ml", "$3,200", "$1,280", "$1,120"],
+        ]
+      },
+      {
+        zh: "嫩白系列", en: "Whitening Series", sub: null,
+        items: [
+          ["超微粒美肌C粉", "6g", "$2,000", "$800", "$700"],
+          ["南瓜酵素嫩白精華液", "30ml", "$2,800", "$1,120", "$980"],
+          ["南瓜酵素嫩白精華液", "120ml", "$8,600", "$3,440", "$3,010"],
+          ["酵母橙酸", "30ml", "$5,200", "$2,080", "$1,820"],
+          ["酵母橙酸", "120ml", "$12,000", "$4,800", "$4,200"],
+          ["天使水光導膜驅黑乳", "30ml", "$2,800", "$1,120", "$980"],
+          ["天使水光導膜驅黑乳", "120ml", "$8,600", "$3,440", "$3,010"],
+        ]
+      },
+      {
+        zh: "保濕系列", en: "Moisturizing Series", sub: null,
+        items: [
+          ["24小時肌底含水霜", "30ml", "$2,000", "$800", "$700"],
+          ["24小時肌底含水霜", "120ml", "$6,600", "$2,640", "$2,310"],
+          ["40%玻尿酸原液", "1kg", "$20,000", "$8,000", "$7,000"],
+          ["分子釘肌因啟動乳", "30ml", "$2,800", "$1,120", "$980"],
+          ["分子釘肌因啟動乳", "120ml", "$8,600", "$3,440", "$3,010"],
+          ["分子釘肌因啟動乳", "500ml", "$32,000", "$12,800", "$11,200"],
+          ["分子釘肌因啟動乳", "1kg", "$60,000", "$24,000", "$21,000"],
+          ["塗抹式水光精華", "60ml", "$3,200", "$1,280", "$1,120"],
+          ["塗抹式水光精華", "500ml", "$15,000", "$6,000", "$5,250"],
+          ["塗抹式水光精華", "1kg", "$28,000", "$11,200", "$9,800"],
+        ]
+      },
+      {
+        zh: "痘痘系列", en: "Anti-acne Series", sub: null,
+        items: [
+          ["毛孔飛梭調理液", "30ml", "$2,000", "$800", "$700"],
+          ["毛孔飛梭調理液", "120ml", "$6,600", "$2,640", "$2,310"],
+          ["深海微量淨化調理乳PLUS+", "30ml", "$2,300", "$920", "$805"],
+          ["苦杏仁酸精華液", "30ml", "$3,200", "$1,280", "$1,120"],
+        ]
+      },
+      {
+        zh: "緊緻系列", en: "Firming Series", sub: null,
+        items: [
+          ["A醇緊緻再生精華", "30ml", "$3,600", "$1,440", "$1,260"],
+          ["A醇緊緻再生精華", "120ml", "$12,000", "$4,800", "$4,200"],
+          ["肌因重塑精粹乳", "30ml", "$3,600", "$1,440", "$1,260"],
+          ["肌因重塑精粹乳", "120ml", "$12,000", "$4,800", "$4,200"],
+          ["A醇還幼立體霜", "30ml", "$3,600", "$1,440", "$1,260"],
+          ["A醇還幼立體霜", "120ml", "$12,000", "$4,800", "$4,200"],
+          ["美肌光感神隱露", "30ml", "$4,980", "$1,992", "$1,743"],
+          ["絕對完美胜肽霜", "30ml", "$2,800", "$1,120", "$980"],
+          ["絕對完美胜肽霜", "120ml", "$8,600", "$3,440", "$3,010"],
+          ["藍銅胜肽賦活精華液", "30ml", "$2,000", "$800", "$700"],
+          ["藍銅胜肽賦活精華液", "120ml", "$6,600", "$2,640", "$2,310"],
+          ["藍銅胜肽賦活精華液", "500ml", "$23,000", "$9,200", "$8,050"],
+          ["藍銅胜肽賦活精華液", "1kg", "$35,000", "$14,000", "$12,250"],
+          ["逆齡肌密抗痕精華油", "15ml", "$2,600", "$1,040", "$910"],
+        ]
+      },
+      {
+        zh: "柔敏系列", en: "Anti-allergy Series", sub: null,
+        items: [
+          ["超進化全能精華霜", "30ml", "$2,800", "$1,120", "$980"],
+          ["超進化全能精華霜", "120ml", "$8,600", "$3,440", "$3,010"],
+          ["塗抹式復活精華", "30ml", "$3,200", "$1,280", "$1,120"],
+          ["塗抹式復活精華", "120ml", "$10,800", "$4,320", "$3,780"],
+          ["塗抹式復活精華", "500ml", "$45,000", "$18,000", "$15,750"],
+          ["塗抹式復活精華", "1kg", "$85,000", "$34,000", "$29,750"],
+          ["水漾柔敏液", "30ml", "$2,000", "$800", "$700"],
+          ["水漾柔敏液", "120ml", "$6,600", "$2,640", "$2,310"],
+          ["水漾柔敏液", "500ml", "$23,000", "$9,200", "$8,050"],
+          ["水漾柔敏液", "1kg", "$35,000", "$14,000", "$12,250"],
+        ]
+      },
+      {
+        zh: "面膜系列", en: "Facial Mask Series (依片數計價)", sub: "單筆500片以上才可享特惠價(不可混搭)",
+        items: [
+          ["肌因密碼雙效蠶絲面膜", "10片/盒", "$3,600", "$1,440", "$1,260"],
+          ["雙源外泌體極萃奢養面膜", "10片/盒", "$5,980", "$2,392", "$2,093"],
+          ["APT減齡聚光蠶絲膜", "10片/盒", "$3,600", "$1,440", "$1,260"],
+          ["外泌體微分子超導膜", "10片/盒", "$3,600", "$1,440", "$1,260"],
+          ["15周年慶面膜禮盒(含童顏霜)\n(金盞花舒敏蠶絲面膜+藍銅胜肽賦活面膜+紅米激活蠶絲面膜+薄雪草傳導蠶絲膜+遠紅外線活性碳面膜+激光煥白超導面膜+外泌體微分子超導膜)", "10片/盒", "$3,980", "$1,592", "$1,393"],
+          ["極究肌活水凝膜", "100ml", "$2,000", "$800", "$700"],
+          ["極究肌活水凝膜", "500ml", "$8,500", "$3,400", "$2,975"],
+          ["極究肌活水凝膜", "1kg", "$15,000", "$6,000", "$5,250"],
+          ["激光煥白超導面膜", "28ml", "$300/片", "$42/片", "MOQ500片"],
+          ["遠紅外線活性碳面膜", "29ml", "$300/片", "$42/片", "MOQ500片"],
+          ["紅米激活蠶絲面膜", "28ml", "$300/片", "$42/片", "MOQ500片"],
+          ["金盞花舒敏蠶絲面膜", "28ml", "$300/片", "$42/片", "MOQ500片"],
+          ["藍銅胜肽賦活面膜", "28ml", "$300/片", "$42/片", "MOQ500片"],
+          ["薄雪草傳導蠶絲膜", "26ml", "$300/片", "$42/片", "MOQ500片"],
+        ]
+      },
+      {
+        zh: "美體保養系列", en: "Body-Care Series", sub: null,
+        items: [
+          ["暮光琥珀流沙洗手露", "300ml", "$1,880", "$752", "$658"],
+          ["晚夏晨露薄脂身體乳", "300ml", "$4,880", "$1,952", "$1,708"],
+          ["頭皮沁涼舒敏精萃", "100ml", "$1,680", "$672", "$588"],
+          ["薰衣草酵素沐浴乳", "1kg", "$1,200", "$480", "$320"],
+          ["蝸牛刷", "支", "$600", "$300", "$300"],
+          ["心型氣刷", "支", "$1,200", "$480", "$420"],
+        ]
+      },
+      {
+        zh: "精油系列", en: "Essential-Oil Series", sub: null,
+        items: [
+          ["荷荷芭油", "1kg", "$1,600", "$640", "$560"],
+          ["疏通精油", "8ml", "$1,000", "$400", "$350"],
+          ["玫瑰嫩膚調理油", "500ml", "$12,000", "$4,800", "$4,200"],
+        ]
+      },
+      {
+        zh: "彩妝防曬系列", en: "Make-up Series", sub: null,
+        items: [
+          ["美肌持久氣墊粉餅-自然色", "12g", "$2,000", "$800", "$700"],
+          ["美肌持久氣墊粉餅-雪白肌", "12g", "$2,000", "$800", "$700"],
+          ["4D超立體包覆防曬", "30ml", "$2,600", "$1,040", "$910"],
+          ["超保濕隔離乳", "30ml", "$2,000", "$800", "$700"],
+          ["超保濕隔離乳", "120ml", "$6,600", "$2,640", "$2,310"],
+          ["純物理修護防護乳", "30ml", "$2,600", "$1,040", "$910"],
+          ["純物理修護防護乳", "120ml", "$9,200", "$3,680", "$3,220"],
+        ]
+      },
+      {
+        zh: "保健食品系列", en: "Supplements Series", sub: null,
+        items: [
+          ["西印度酸櫻桃", "30pcs/盒", "$3,000", "42@/100條", "38@/500條"],
+          ["益生菌", "500pcs/包", "$25,000", "22@/500條", "20@/1000條"],
+          ["GSH谷胱甘肽 (口服美白針)", "30pcs/瓶", "$2,000", "$1,000", "$1,000"],
+          ["膠原蛋白飲10瓶/盒", "50ml", "$1,500", "$600", "$600"],
+          ["膠原蛋白飲100瓶/箱", "50ml", "$15,000", "$5,500", "$4,000"],
+          ["甘胺酸亞鐵大棗補精", "15ml*10", "$1,500", "$600", "$600"],
+          ["鈣離子 (泡服)", "40pcs/包", "$2,000", "$1,000", "$1,000"],
+          ["鈣離子 (吞服)", "40pcs/包", "$2,000", "$1,000", "$1,000"],
+          ["葉黃素", "10pcs/包", "$380", "$190", "$190"],
+        ]
+      },
+      {
+        zh: "SPA專業修護產品", en: "", sub: null,
+        items: [
+          ["胜肽小金庫", "100ml", "$12,000", "$4,800", "$4,200"],
+          ["外泌體彈力微雕(9針)\n(外泌體舒妍呵護精萃(紅)+外泌體水光賦能精萃(綠)+外泌體煥顏極光精萃(藍))", "5ml*3", "$8,800", "$3,520", "$3,080"],
+          ["ES訊息啟動液", "5ml", "$3,200", "$1,280", "$1,120"],
+          ["御膚包\n(金盞花舒敏蠶絲面膜*5片+收口液+塗抹式復活精華+鈣離子(泡服)*3顆)", "組", "$2,200", "$880", "$770"],
+          ["LN2氧氣喚醒禮盒\n(生物分子超導膜+鑽石酸)", "3ml+8pcs", "$4,980", "$1,992", "$1,743"],
+          ["A醇黑藻(黑皮秒)\n(晶鑽黑精華液+晶鑽黑精萃粉)", "10ml+0.5g", "$2,500", "$1,000", "$1,000"],
+          ["LST液態海藻針禮盒\n(海藻啟動霜+液態海藻精華)", "盒", "$3,980", "$1,592", "$1,393"],
+          ["端粒酶肌活素/L端粒酶", "1.2ml*10", "$10,000", "$4,000", "$4,000"],
+          ["肌底煥新精華", "2ml*10", "$10,000", "$4,000", "$4,000"],
+          ["濱海刺芹肌因精萃", "1.2ml*10", "$10,000", "$4,000", "$4,000"],
+          ["RC 賦活精粹(紅米)", "1.2ml*10", "$10,000", "$4,000", "$4,000"],
+          ["逆時臻禮盒(21針)\n(肌構緊緻精華+訊息賦活精華+肌質重整精華)", "5ml*3", "$4,980", "$1,992", "$1,743"],
+          ["肌密波禮盒(9針)\n(VEGF+FGF1+EGF)", "5ml*3", "$3,980", "$1,592", "$1,393"],
+          ["水針煥膚\n(水海藻粉+水海藻調和液)", "10ml+0.5g", "$2,500", "$1,000", "$1,000"],
+          ["收口液", "5ml", "$1,000", "$400", "$350"],
+          ["收口液", "15ml", "$2,600", "$1,040", "$910"],
+          ["收口液", "100ml", "$15,000", "$6,000", "$5,250"],
+          ["蘋果酸煥膚精華-天然五方果酸劑", "100ml", "$12,000", "$4,800", "$4,200"],
+          ["蘋果酸雙週轉皮術-海洋微量元素", "250ml", "$3,000", "$1,200", "$1,050"],
+          ["杏仁酸煥膚精華液(特療)50%", "100ml", "$14,000", "$5,600", "$4,900"],
+          ["杏仁酸煥膚中和液(特療)", "250ml", "$3,000", "$1,200", "$1,050"],
+          ["氫氧水基", "1kg", "$4,500", "$1,500", "另840/MOQ5kg"],
+          ["外泌體A醇童顏霜", "3ml", "$2,000", "$800", "$700"],
+          ["小可新肌霜", "3ml", "$2,000", "$800", "$700"],
+        ]
+      },
+      {
+        zh: "外泌體系列產品", en: "", sub: null,
+        items: [
+          ["P51 雙源外泌體潔顏露", "50ml", "$1,800", "$720", "$630"],
+          ["雙源外泌體科技防曬隔離乳SPF50", "30ml", "$3,980", "$1,592", "$1,393"],
+          ["外泌積雪草養膚霜", "30ml", "$3,600", "$1,440", "$1,260"],
+          ["外泌積雪草源萃", "30ml", "$3,600", "$1,440", "$1,260"],
+          ["外泌體48胺洗凝膠", "100ml", "$1,800", "$720", "$630"],
+          ["外泌體肌活前導精露", "100ml", "$3,600", "$1,440", "$1,260"],
+          ["外泌體W1光感精華液", "30ml", "$3,600", "$1,440", "$1,260"],
+          ["外泌體W2勻淨精粹霜", "30ml", "$4,980", "$1,992", "$1,743"],
+          ["外泌體M1端粒微導露", "30ml", "$3,600", "$1,440", "$1,260"],
+          ["外泌體M2水源保濕霜", "30ml", "$3,600", "$1,440", "$1,260"],
+          ["外泌體透亮防曬乳SPF50", "30ml", "$3,600", "$1,440", "$1,260"],
+          ["外泌體P1更新淨膚液", "30ml", "$3,600", "$1,440", "$1,260"],
+          ["外泌體P2鋅淨調理液", "10ml", "$1,800", "$720", "$630"],
+          ["外泌體F1超擊青春露", "30ml", "$4,980", "$1,992", "$1,743"],
+          ["外泌體F2緊實修護霜", "30ml", "$3,600", "$1,440", "$1,260"],
+          ["外泌體S1舒緩修護露", "30ml", "$4,980", "$1,992", "$1,743"],
+          ["外泌體S2肌能穩膚乳", "30ml", "$3,600", "$1,440", "$1,260"],
+          ["端粒外泌體美肌套組/每組\n(晶鑽滾輪+M1 5ml+a醇霜3ml+APT一片+C粉一盒)", "", "$3,980", "$1,592", "$1,393"],
+        ]
+      }
+    ];
+
+    const ALL_ITEMS = [];
+    SECTIONS.forEach((sec, secIdx) => {
+      sec.items.forEach(([name, cap, retail, d40, d35]) => {
+        ALL_ITEMS.push({
+          id: ALL_ITEMS.length,
+          secIdx,
+          secZh: sec.zh,
+          secEn: sec.en,
+          secSub: sec.sub,
+          name,
+          cap,
+          retail,
+          d40,
+          d35,
+          searchText: `${sec.zh} ${sec.en} ${name} ${cap} ${retail} ${d40} ${d35}`.toLowerCase(),
+        });
+      });
+    });
+
+    let activeCategory = "all";
+    let searchQuery = "";
+    let sortMode = "default";
+    let isComposing = false;
+
+    const searchInput = document.getElementById("search-input");
+    const searchForm = document.getElementById("search-form");
+    const clearBtn = document.getElementById("clear-btn");
+    const sortSelect = document.getElementById("sort-select");
+    const categoryTabs = document.getElementById("category-tabs");
+    const resetCatBtn = document.getElementById("reset-cat-btn");
+    const tableBody = document.getElementById("table-body");
+    const resultBadge = document.getElementById("result-badge");
+    const emptyState = document.getElementById("empty-state");
+    const resetAllBtn = document.getElementById("reset-all-btn");
+    const toast = document.getElementById("toast");
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function highlightText(text, tokens) {
+      if (!tokens.length || !text) return escapeHtml(text);
+      const pattern = tokens.map(escapeRegex).join("|");
+      const regex = new RegExp(`(${pattern})`, "gi");
+      return text.split(regex).map((part, idx) =>
+        idx % 2 === 1 ? `<mark class="hl">${escapeHtml(part)}</mark>` : escapeHtml(part)
+      ).join("");
+    }
+
+    function parsePriceNum(val) {
+      if (!val) return Infinity;
+      const m = val.replace(/,/g, "").match(/\d+(\.\d+)?/);
+      return m ? parseFloat(m[0]) : Infinity;
+    }
+
+    function renderCategoryTabs(matchCountsBySec) {
+      const tokens = searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const totalMatches = tokens.length
+        ? Object.values(matchCountsBySec).reduce((a, b) => a + b, 0)
+        : ALL_ITEMS.length;
+
+      const chips = [
+        { key: "all", label: "全部系列", count: totalMatches },
+        ...SECTIONS.map((s, idx) => ({
+          key: String(idx),
+          label: s.zh,
+          count: tokens.length ? (matchCountsBySec[idx] || 0) : s.items.length
+        }))
+      ];
+
+      resetCatBtn.hidden = activeCategory === "all";
+
+      categoryTabs.innerHTML = chips.map(chip => {
+        const isActive = activeCategory === chip.key;
+        const isZero = tokens.length > 0 && chip.count === 0 && chip.key !== "all";
+        const stateCls = isActive ? "is-active" : (isZero ? "is-zero" : "");
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            data-cat="${chip.key}"
+            class="cat-chip ${stateCls}"
+          >
+            ${escapeHtml(chip.label)} <span class="cat-count">(${chip.count})</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderRow(item, tokens, rowIdx, showCatTag) {
+      const lines = item.name.split("\n");
+      const titleHtml = highlightText(lines[0], tokens);
+      const noteHtml = lines[1]
+        ? `<div class="prod-note">${highlightText(lines[1], tokens)}</div>`
+        : "";
+      const catTagHtml = showCatTag
+        ? `<span class="cat-inline-tag">${escapeHtml(item.secZh)}</span>`
+        : "";
+      const zebra = rowIdx % 2 === 1 ? "is-even" : "is-odd";
+
+      return `
+        <tr class="data-row ${zebra}">
+          <td class="col-name">
+            <div class="prod-title">${catTagHtml}${titleHtml}</div>
+            ${noteHtml}
+          </td>
+          <td class="col-cap">
+            ${item.cap ? highlightText(item.cap, tokens) : "—"}
+          </td>
+          <td class="col-retail">
+            ${highlightText(item.retail, tokens)}
+          </td>
+          <td class="col-d40">
+            ${highlightText(item.d40, tokens)}
+          </td>
+          <td class="col-d35">
+            ${highlightText(item.d35, tokens)}
+          </td>
+          <td class="col-action">
+            <button
+              type="button"
+              class="copy-btn"
+              data-id="${item.id}"
+              title="複製此筆價格資訊"
+              aria-label="複製 ${escapeHtml(lines[0])} 價格資訊"
+            >
+              複製
+            </button>
+          </td>
+        </tr>
+      `;
+    }
+
+    function renderTable() {
+      const tokens = searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+
+      const keywordMatched = ALL_ITEMS.filter(item =>
+        !tokens.length || tokens.every(tok => item.searchText.includes(tok))
+      );
+
+      const matchCountsBySec = {};
+      keywordMatched.forEach(item => {
+        matchCountsBySec[item.secIdx] = (matchCountsBySec[item.secIdx] || 0) + 1;
+      });
+      renderCategoryTabs(matchCountsBySec);
+
+      const filtered = keywordMatched.filter(item =>
+        activeCategory === "all" || String(item.secIdx) === activeCategory
+      );
+
+      clearBtn.hidden = searchQuery.length === 0;
+      resultBadge.textContent =
+        filtered.length === ALL_ITEMS.length
+          ? `共 ${ALL_ITEMS.length} 項商品`
+          : `顯示 ${filtered.length} / ${ALL_ITEMS.length} 項`;
+
+      if (!filtered.length) {
+        tableBody.innerHTML = "";
+        emptyState.hidden = false;
+        return;
+      }
+      emptyState.hidden = true;
+
+      if (sortMode === "default") {
+        const grouped = new Map();
+        filtered.forEach(item => {
+          if (!grouped.has(item.secIdx)) grouped.set(item.secIdx, []);
+          grouped.get(item.secIdx).push(item);
+        });
+
+        const htmlParts = [];
+        grouped.forEach((items, secIdx) => {
+          const sec = SECTIONS[secIdx];
+          const enHtml = sec.en ? `<span class="cat-en">${highlightText(sec.en, tokens)}</span>` : "";
+          const subHtml = sec.sub ? `<div class="cat-sub">${escapeHtml(sec.sub)}</div>` : "";
+          htmlParts.push(`
+            <tr class="cat-row">
+              <td colspan="6">
+                <div class="cat-row-title">
+                  <span class="cat-zh">${highlightText(sec.zh, tokens)}</span>
+                  ${enHtml}
+                </div>
+                ${subHtml}
+              </td>
+            </tr>
+          `);
+          items.forEach((item, idx) => {
+            htmlParts.push(renderRow(item, tokens, idx, false));
+          });
+        });
+        tableBody.innerHTML = htmlParts.join("");
+      } else {
+        const sorted = [...filtered].sort((a, b) => {
+          const va = sortMode.startsWith("retail") ? parsePriceNum(a.retail) : parsePriceNum(a.d35);
+          const vb = sortMode.startsWith("retail") ? parsePriceNum(b.retail) : parsePriceNum(b.d35);
+          return sortMode.endsWith("asc") ? va - vb : vb - va;
+        });
+        tableBody.innerHTML = sorted.map((item, idx) => renderRow(item, tokens, idx, true)).join("");
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("is-visible");
+      }, 1800);
+    }
+
+    searchInput.addEventListener("compositionstart", () => { isComposing = true; });
+    searchInput.addEventListener("compositionend", () => {
+      isComposing = false;
+      searchQuery = searchInput.value;
+      renderTable();
+    });
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      if (!isComposing) {
+        renderTable();
+      }
+    });
+
+    searchInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        if (event.isComposing || event.keyCode === 229) return;
+        searchQuery = searchInput.value;
+        renderTable();
+      }
+    });
+
+    searchForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      searchQuery = searchInput.value;
+      renderTable();
+    });
+
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      renderTable();
+      searchInput.focus();
+    });
+
+    sortSelect.addEventListener("change", () => {
+      sortMode = sortSelect.value;
+      renderTable();
+    });
+
+    categoryTabs.addEventListener("click", (event) => {
+      const btn = event.target.closest("button[data-cat]");
+      if (!btn) return;
+      activeCategory = btn.dataset.cat;
+      renderTable();
+    });
+
+    resetCatBtn.addEventListener("click", () => {
+      activeCategory = "all";
+      renderTable();
+    });
+
+    resetAllBtn.addEventListener("click", () => {
+      activeCategory = "all";
+      searchInput.value = "";
+      searchQuery = "";
+      sortMode = "default";
+      sortSelect.value = "default";
+      renderTable();
+    });
+
+    tableBody.addEventListener("click", async (event) => {
+      const btn = event.target.closest(".copy-btn");
+      if (!btn) return;
+      const item = ALL_ITEMS[Number(btn.dataset.id)];
+      if (!item) return;
+      const title = item.name.replace(/\n/g, " ");
+      const capPart = item.cap ? ` (${item.cap})` : "";
+      const summary = `${title}${capPart}｜建議售價 ${item.retail}｜4折 ${item.d40}｜加盟35折 ${item.d35}`;
+      try {
+        await navigator.clipboard.writeText(summary);
+        showToast(`已複製：${item.name.split("\n")[0]}`);
+      } catch {
+        showToast("無法存取剪貼簿");
+      }
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>
